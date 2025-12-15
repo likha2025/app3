@@ -9,47 +9,55 @@ class PageProfil extends StatelessWidget {
       endDrawer: Drawer(
         child: ListView(
           children: [
-            const DrawerHeader(
-              decoration: BoxDecoration(
-                color: Colors.green,
-              ),
-              child: Text(
-                'Menu',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 24,
+            SizedBox(
+              height: 80,
+              child: DrawerHeader(
+                decoration: const BoxDecoration(color: Colors.green),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Image.asset("assets/images/logo.jpg"),
+                    const Text(
+                      "Menu",
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 20,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
+            Divider(color: Colors.white),
             ListTile(
-              title:  Text('Acceuil',style: TextStyle(color: Colors.blue),),
-              trailing:  Icon( Icons.chevron_right),
+              tileColor: Colors.amber,
+              title: Text('Acceuil', style: TextStyle(color: Colors.blue)),
+              trailing: Icon(Icons.chevron_right),
               onTap: () {
                 // Action à effectuer lorsque l'icône est pressée
                 Navigator.pushNamed(context, '/acceuil');
               },
             ),
+          //  Divider(color: Colors.white),
+          SizedBox(height: 20),
             ListTile(
-              title: Text('Paramètres',style: TextStyle(color: Colors.blue),),
-              trailing: Icon( Icons.chevron_right),
+              tileColor: Colors.amber,
+              title: Text('Paramètres', style: TextStyle(color: Colors.blue)),
+              trailing: Icon(Icons.chevron_right),
               onTap: () {
                 // Action à effectuer lorsque l'icône est pressée
-             Navigator.pushNamed(context, "/parametres")  ;
+                Navigator.pushNamed(context, "/parametres");
               },
             ),
           ],
         ),
       ),
-      appBar: AppBar(
-      title: const Text("Profil"),
-      ),
+      appBar: AppBar(title: const Text("Profil")),
       body: const Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-            Text("Page Profil!"),
-          ],
+          children: [Text("Page Profil!")],
         ),
       ),
     );
